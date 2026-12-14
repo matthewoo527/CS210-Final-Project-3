@@ -13,6 +13,7 @@ int main() {
         }
         bool learning = input == "1";
         Game game;
+        cout << "Survive all " << Game::maxWaves << " waves to win.\n";
         cout << "A = ship, D = invader, | = shot\n";
         cout << "a/d move, f fire, af/df move + fire, Enter wait, q quit.\n";
         cout << "i inspect, g graph, s sort/search, k quiz, r stack review,\n";
@@ -20,7 +21,11 @@ int main() {
         while (true) {
             game.display(learning);
             if (game.over()) {
-                cout << "Game over.\n";
+                if (game.won()) {
+                    cout << "YOU WIN! All five waves completed.\n";
+                } else {
+                    cout << "GAME OVER! No health remaining.\n";
+                }
                 break;
             }
             cout << "> ";

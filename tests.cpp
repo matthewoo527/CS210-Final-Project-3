@@ -76,6 +76,7 @@ void testGame() {
         idle.step(0,false);
     }
     check(idle.over() && idle.health() == 0 && idle.score() == 0, "missed drones end game");
+    check(!idle.won(), "defeat is not victory");
     auto ended = idle.board();
     idle.step(-1,true);
     check(idle.board() == ended, "game over freezes board");
@@ -92,6 +93,39 @@ void testGame() {
     check(defense.score() == 30 && defense.health() == 3 && defense.wave() == 2,
           "three hits clear wave and award 30 points");
     cout << "PASS gameplay (original checkpoint sequence)\n";
+}
+
+void testVictory() {
+    Game game;
+    int player = Game::width / 2;
+    int direction = 1;
+    check(!game.over() && game.wavesCompleted() == 0, "new game is active");
+
+    // Sweep across the board while firing, until victory or defeat.
+    for (int i = 0; i < 250 && !game.over(); ++i) {
+        if (player == Game::width - 1) {
+            direction = -1;
+        }
+        if (player == 0) {
+            direction = 1;
+        }
+        player += direction;
+        game.step(direction, true);
+    }
+    check(game.won() && game.over(), "five waves end in victory");
+    check(game.wave() == Game::maxWaves, "no sixth wave");
+    check(game.wavesCompleted() == Game::maxWaves, "all waves completed");
+    check(game.score() == 250 && game.health() == 3, "all 25 enemies hit");
+
+    auto ended = game.board();
+    int turns = game.turns();
+    game.step(-1, true);
+    check(game.board() == ended && game.turns() == turns && game.score() == 250,
+          "victory freezes gameplay");
+    Game replay;
+    check(!replay.over() && replay.wave() == 1 && replay.score() == 0,
+          "new game resets after victory");
+    cout << "PASS five-wave victory and replay\n";
 }
 
 void testLearningStructures() {
@@ -170,6 +204,7 @@ int main() {
     testQueue();
     testTable();
     testGame();
+    testVictory();
     testLearningStructures();
     testAlgorithms();
     cout << "ALL " << passed << " assertions passed\n";

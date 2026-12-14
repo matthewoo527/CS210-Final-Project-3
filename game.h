@@ -9,6 +9,7 @@ class Game {
 public:
     static constexpr int width = 9;
     static constexpr int height = 9;
+    static constexpr int maxWaves = 5;
     using Board = std::array<std::array<char, width>, height>;
 
 private:
@@ -20,6 +21,7 @@ private:
     int points = 0;
     int shields = 3;
     int waveNumber = 0;
+    int completedWaves = 0;
     int tick = 0;
     int totalTurns = 0;
     int active = 0;
@@ -199,8 +201,14 @@ public:
     int turns() const {
         return totalTurns;
     }
+    int wavesCompleted() const {
+        return completedWaves;
+    }
+    bool won() const {
+        return completedWaves == maxWaves;
+    }
     bool over() const {
-        return shields == 0;
+        return shields == 0 || won();
     }
 
     void step(int direction, bool fire) {
@@ -253,7 +261,12 @@ public:
             scores.insert(points);
             achievements.add(waveNumber + 1);
             note("BST insert completed wave score " + to_string(points) + " : O(h)");
-            startWave();
+            ++completedWaves;
+            if (!won()) {
+                startWave();
+            } else {
+                note("All five waves completed!");
+            }
         }
     }
 
@@ -278,7 +291,7 @@ public:
     }
 
     void display(bool learning) const {
-        cout << "\nWave " << wave() << "   Score " << score()
+        cout << "\nWave " << wave() << '/' << maxWaves << "   Score " << score()
              << "   Health " << health() << "   Turn " << turns() << '\n';
         for (const auto& row : board()) {
             for (char cell : row) {
@@ -405,6 +418,9 @@ public:
         cout << "Heap root recommends E" << enemy->id << " at column " << enemy->x << '\n';
     }
     void useShield() {
+        if (over()) {
+            return;
+        }
         if (shields >= 3 || !inventory.removeOne("shield")) {
             cout << "No usable shield (health full or inventory empty).\n";
             return;
@@ -413,7 +429,8 @@ public:
         note("Bag removeOne shield");
     }
     void summary() const {
-        cout << "Final score: " << points << " | wave " << waveNumber << " | health " << shields << '\n';
+        cout << "Final score: " << points << " | waves completed: "
+             << completedWaves << '/' << maxWaves << " | health: " << shields << '\n';
         cout << "Learning quiz: " << correct << '/' << answered << " correct\n";
     }
 };
