@@ -73,12 +73,12 @@ Select `1` for learning mode, `2` for normal mode, or `0` to exit. Enter one com
 
 | File | Purpose |
 |---|---|
-| `main.cpp` | Menu and input |
-| `game.h` | Game logic and learning features |
-| `structures.h` | Original checkpoint data structures |
-| `learning_structures.h` | Additional data structures |
-| `algorithms.h` | Searching and sorting |
-| `tests.cpp` | Automated tests |
+| [main.cpp](\main.cpp) | Menu and input |
+| [game.h](game.h) | Game logic and learning features |
+| [structures.h](structures.h) | Original checkpoint data structures |
+| [learning_structures.h](learning_structures.h) | Additional data structures |
+| [algorithms.h](algorithms.h) | Searching and sorting |
+| [tests.cpp](tests.cpp) | Automated tests |
 
 ## Data structures and algorithms
 
