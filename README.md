@@ -1,6 +1,4 @@
-# CS210-Final-Project-3
-
-# Space Invader: Data Structure Learning Lab
+# CS 210 Final Project: Space Invaders
 
 **Author:** Matthew Woo  
 **Course:** CS 210 – Data Structures  
