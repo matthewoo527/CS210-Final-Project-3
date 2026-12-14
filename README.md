@@ -9,8 +9,7 @@
 Students may understand data structure definitions but struggle to see how they work in real applications. This terminal-based Space Invaders game helps students learn by displaying actual data structures and their operations during gameplay.
 
 ## Features
-
-- Play Space Invaders in normal or learning mode.
+- Play five waves of Space Invaders in normal or learning mode.
 - View live data structures, operation history and time complexity explanations.
 - Explore searching, sorting, graph traversal and a FIFO quiz.
 - Track scores, achievements, enemy priorities and shields.
@@ -55,6 +54,8 @@ _Note: Run main.cpp and tests.cpp separately because both contain a main() funct
 ## Usage
 
 Select `1` for learning mode, `2` for normal mode, or `0` to exit. Enter one command per line.
+
+Survive five waves (3, 4, 5, 6 and 7 enemies). Clearing Wave 5 with health remaining wins the game; reaching zero health loses. Destroying all 25 enemies earns 250 points. Both outcomes display a final summary and return to the menu. Press q to quit a game early, then 0 to exit the application.
 
 | Command | Action |
 |---|---|
@@ -157,6 +158,6 @@ The tests cover shot removal, FIFO/wraparound, hash collisions, gameplay boundar
 
 ## Limitations
 
-Turn-based terminal display, vertical enemy paths, session-only scores and a FIFO quiz. Learning effectiveness has not been measured with students.
+Turn-based terminal display, vertical enemy paths, session-only scores and a FIFO quiz. 
 
 ## AI Disclosure
