@@ -175,7 +175,7 @@ Screenshot:
 
 <img width="444" height="674" alt="Screenshot 2026-12-14 at 00 09 47" src="https://github.com/user-attachments/assets/06ede026-62db-4c5f-bf47-1ef3a6cd91d9" />
 
-The full game play log is at [test_result.txt](test_result.txt)
+The full game play log is at [test_results.txt](test_results.txt)
 
 
 ## Limitations
