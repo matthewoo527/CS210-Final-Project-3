@@ -154,7 +154,21 @@ The tests cover shot removal, FIFO/wraparound, hash collisions, gameplay boundar
 
 ### Test results
 
-<!-- Add your own automated test results, gameplay observations and screenshots here. -->
+```
+PASS shot list
+PASS spawn queue
+PASS enemy table
+PASS gameplay (original checkpoint sequence)
+PASS five-wave victory and replay
+PASS learning structures
+PASS algorithms
+ALL 90 assertions passed
+```
+
+Screenshot:
+
+<img width="367" height="114" alt="Screenshot 2026-12-13 at 23 54 51" src="https://github.com/user-attachments/assets/cdf1f962-e033-4c40-b0a6-4030dce80b39" />
+
 
 ## Limitations
 
