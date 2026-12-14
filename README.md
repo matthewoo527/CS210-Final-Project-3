@@ -2,115 +2,173 @@
 
 # Space Invader: Data Structure Learning Lab
 
-CS 210
-
-Matthew Woo
-
-C++17
+**Author:** Matthew Woo  
+**Course:** CS 210 – Data Structures  
+**Language:** C++17
 
 ## Problem and solution
 
-Students may understand the definitions of data structures but find it difficult to see how they work together in a real program. This terminal game makes the data stored by a running application visible. Players can observe actual inserts, removals, queue order, hash collisions, search and sort comparisons, and graph paths. A FIFO prediction quiz gives immediate feedback. The game advances one turn per gameplay command so students have time to inspect changes.
+Students may understand data structure definitions but struggle to see how they work in real applications. This terminal-based Space Invaders game helps students learn by displaying actual data structures and their operations during gameplay.
+
+## Features
+
+- Play Space Invaders in normal or learning mode.
+- View live data structures, operation history and time complexity explanations.
+- Explore searching, sorting, graph traversal and a FIFO quiz.
+- Track scores, achievements, enemy priorities and shields.
 
 ## Build and run
 
-Open a terminal in this directory. On macOS or Linux:
+Requires a C++17 compiler (GCC or Clang). No external libraries or GUI are needed.
+
+In VS Code, install the Microsoft C/C++ extension and a C++ compiler, open the project folder, and select **Terminal > New Terminal**. Run the following commands in the terminal (or any system terminal).
+
+**macOS / Linux:**
 
 ```sh
-c++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o space-invader
+c++ -std=c++17 main.cpp -o space-invader
 ./space-invader
 ```
 
-On Windows with a C++17 compiler such as MinGW g++:
+**Windows (MinGW, PowerShell):**
 
-```sh
-g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o space-invader.exe
+```powershell
+g++ -std=c++17 main.cpp -o space-invader.exe
 .\space-invader.exe
 ```
+**VS Code (macOS / Windows / Linux)**
 
-Choose 1 for learning mode, 2 for normal mode, or 0 to exit. Use one command per line.
+1. Install the Microsoft C/C++ extension and a C++17-compatible compiler.
+
+2. Open the project folder in VS Code.
+
+3. Open main.cpp to run the game or tests.cpp to run the automated tests.
+
+4. Click Run C/C++ File in the upper-right corner.
+
+5. Select the installed compiler if prompted.
+
+6. View the output and interact with the program in the integrated terminal.
+
+7. Ensure the compiler configuration uses -std=c++17.
+
+_Note: Run main.cpp and tests.cpp separately because both contain a main() function._
+
+## Usage
+
+Select `1` for learning mode, `2` for normal mode, or `0` to exit. Enter one command per line.
 
 | Command | Action |
 |---|---|
-| a / d | Move one column left / right |
-| f | Fire |
-| af / df | Move and fire |
-| Enter (empty line) | Wait one turn |
-| i | Inspect live data structures |
-| g | Show active enemies' BFS and DFS routes |
-| s | Sort active and queued enemy IDs; trace searches |
-| k | Predict the next queued enemy; enter its numeric ID |
-| r | Pop the most recent recorded action for review (not undo) |
-| p / n | Browse previous / next operation in doubly linked history |
-| l | Display the current session's score tree |
-| t | Show the highest-threat enemy and its column |
-| h | Use one earned shield if health is below 3 |
-| q | Return to the menu |
-
-Inspection commands do not advance a turn. Invalid commands are rejected. The action review stack has a 20-item capacity; use r to free space. Each two successful hits earns a shield.
+| `a` / `d` | Move left / right |
+| `f` | Fire |
+| `af` / `df` | Move and fire |
+| Enter (empty line) | Wait |
+| `i` / `g` / `s` | Inspect structures / graph / sorting and searching |
+| `k` | Answer FIFO quiz |
+| `r` | Pop latest action for review (not undo) |
+| `p` / `n` | Previous / next history entry |
+| `l` / `t` / `h` | View score tree / target hint / use shield |
+| `q` | Return to menu |
 
 ## Source files
 
 | File | Purpose |
 |---|---|
-| main.cpp | Terminal menu, commands and input validation |
-| game.h | Extended original Game class, rules and educational output |
-| structures.h | Original ShotList, SpawnQueue and EnemyTable; read-only inspection added |
-| learning_structures.h | Additional data structures for the learning features |
-| algorithms.h | Searching and sorting algorithms |
-| tests.cpp | Original checkpoint regression tests and new tests |
-| TEST_RESULTS.txt | Actual test output |
-| SAMPLE_RUN.txt | Actual terminal session |
+| `main.cpp` | Menu and input |
+| `game.h` | Game logic and learning features |
+| `structures.h` | Original checkpoint data structures |
+| `learning_structures.h` | Additional data structures |
+| `algorithms.h` | Searching and sorting |
+| `tests.cpp` | Automated tests |
 
 ## Data structures and algorithms
 
-| Structure | Functional role | Source / adaptation |
+| Data structure | Purpose | Time complexity | Space |
+|---|---|---|---|
+| Struct / array | Records and board | Field/index access O(1) | O(1) per record; O(R × C) board |
+| Vector | Active enemy IDs | Append amortized O(1); erase O(n) | O(n) |
+| Circular linked list | Active shots | Tail insert O(1); remove spent shots O(n) | O(n) |
+| Singly linked list | Processed events, BFS queue | Append / remove front O(1) | O(n) |
+| Doubly linked list | Operation history | Append / next / previous O(1) | O(n) |
+| Stack | LIFO action review | Push / pop O(1) | O(1), fixed 20 slots |
+| Queue | Enemy spawning, BFS | Enqueue / dequeue O(1) | O(1) spawn queue (8 slots); O(n) BFS queue |
+| Deque | Urgent and normal events | Push amortized O(1), resize O(n); pop O(1) | O(n) capacity |
+| Hash table / dictionary | Enemy lookup | Find / insert / remove O(n) worst case | O(n) |
+| Binary search tree | Completed-wave scores | Insert / search O(h); inorder O(n) | O(n) |
+| Heap / priority queue | Threat ranking | Push O(log n) amortized; pop O(log n); peek O(1) | O(n) |
+| Graph | Movement and traversal | BFS / DFS O(V + E) | O(V + E) |
+| Set | Unique achievements | Add / contains O(n) worst case | O(n) |
+| Bag | Duplicate shields | Add amortized O(1); remove O(n) | O(n) |
+
+Here, n is the number of items,
+
+h is BST height, 
+
+V is vertices, 
+
+E is edges, 
+
+and R × C is board size (9 × 9). 
+
+The hash table and set have five buckets: lookup is O(1) with short chains, but O(n) in the worst case and not guaranteed constant as n grows. Costs describe individual operations, assuming constant-size items, not an entire game turn or dashboard refresh.
+
+| Algorithm | Time (worst case) | Auxiliary space |
 |---|---|---|
-| Record / struct | Shot and enemy coordinates, target priority | Checkpoint; target record added |
-| Fixed array | Indexed 9 x 9 board and enemy ID grid | Checkpoint |
-| Vector | Active enemy IDs; size/capacity display | Added |
-| Singly linked list | Processed event sequence and internal BFS queue storage | Added |
-| Circular singly linked list | ShotList owns bullets; traverse and remove spent shots | Checkpoint, based on course circular list |
-| Doubly linked list | Browse actual operation history forward/backward | Added, following course next/prev approach |
-| Stack | Review most recent action first | Adapted from notesheet ArrayStack; 20-item fixed array |
-| Queue | SpawnQueue schedules enemies FIFO | Checkpoint, fixed circular array |
-| Deque | Urgent hit/breach feedback before routine spawn feedback | Adapted from midterm circular array/growth approach; generic event type |
-| Hash table / map | EnemyTable stores enemy records with ID as key and linked collision chains | Checkpoint |
-| Binary search tree | Insert cumulative scores at completed waves; ordered traversal | Adapted from notesheet recursive BST; duplicate counter added |
-| Heap / priority queue | Recommend closest-to-defense enemy | Added custom max heap |
-| Graph | BFS selects next legal cell on original vertical routes; DFS inspection | Added adjacency lists |
-| Set | Store unique achievement IDs | Added |
-| Bag | Store and consume duplicate shield items | Added |
+| Linear search | O(n) | O(1) |
+| Recursive binary search | O(log n) | O(log n) |
+| Rotated array search | O(n) with duplicates; O(log n) without | O(1) |
+| Insertion / selection sort | O(n²) | O(1) |
+| Merge sort | O(n log n) | O(n) |
+| Quick sort | O(n²); average O(n log n) | O(n) worst case |
+| BFS / DFS | O(V + E) | O(V) |
 
-Linear search, recursive binary search and rotated sorted search follow the Midterm Forgiveness Program Q1. Insertion sort and the three searches are demonstrated using a copy of real game IDs (reversed before sorting and rotated after sorting for the exercise). Selection sort, merge sort and quick sort are independently implemented and tested. BFS is used during enemy descent; DFS shows reachable cells. The graph intentionally preserves straight-down movement from the checkpoint; it does not yet offer alternate routes.
-
-### Complexity
-
-- Array indexing: O(1); vector append amortized O(1), erase O(n).
-- Circular shot append: O(1) with tail; traversal and removal pass O(b) for b shots.
-- Queue enqueue/dequeue: O(1), fixed capacity 8; stack push/pop O(1), capacity 20.
-- Deque end operations: amortized O(1), growth O(n); fixed mode rejects overflow.
-- Linked list tail append and head pop O(1); history next/previous O(1).
-- Hash: O(1 + chain length) per lookup; worst O(n), expected O(1) at bounded load. Five fixed buckets make collisions observable.
-- BST: O(h) insert/search; O(n) traversal, where h is height (unbalanced worst O(n)).
-- Heap: O(log n) push/pop and O(1) root access. Rebuilt after each turn.
-- Graph BFS/DFS: O(V + E) time and O(V) auxiliary space; adjacency storage O(V + E).
-- Linear search O(n); recursive binary search O(log n) time and stack space; rotated search O(n) worst case with duplicates, O(1) auxiliary space.
-- Insertion/selection sort worst O(n^2); merge O(n log n), O(n) extra space; quick sort worst O(n^2), O(n) worst recursion space.
+Selection, merge and quick sort are exercised in automated tests rather than gameplay.
 
 ## Testing
 
+Compile `tests.cpp` separately from `main.cpp` because both contain `main()`.
+
+**macOS / Linux:**
+
 ```sh
-c++ -std=c++17 -Wall -Wextra -pedantic tests.cpp -o space-invader-tests
+c++ -std=c++17 tests.cpp -o space-invader-tests
 ./space-invader-tests
 ```
 
-82 assertions passed in the Linux test environment. The original checkpoint tests are retained. They cover shots, queue wraparound/capacity, hash collisions, movement, scoring, wave advancement and game over. New checks cover list/history, fixed stack, deque growth, BST duplicates/search, heap order, graph reachability, set, bag and algorithms. AddressSanitizer and UndefinedBehaviorSanitizer also passed on the tested paths.
+**Windows (MinGW, PowerShell):**
 
-Quick demo: choose 1, enter k then 1 for the first FIFO question, enter f, then df four times, then press Enter ten times. (You can enter g and s after the first shot without advancing time.) The game reaches Wave 2, Score 30, Health 3, as in the original checkpoint. Enter l to inspect the BST and q to finish. The actual output is in SAMPLE_RUN.txt.
+```powershell
+g++ -std=c++17 tests.cpp -o space-invader-tests.exe
+.\space-invader-tests.exe
+```
 
-## Limitations and next steps
+**VS Code (macOS / Windows / Linux)**
 
-The interface is text only and updates per command, not continuously. The score tree stores wave scores within the current session, not persistent named player scores. The graph keeps the original vertical paths. The learning quiz currently covers FIFO; additional topic questions and learner testing would strengthen the educational tool. No claim of measured learning improvement is made. The complete course topic list has not been independently verified; cross-check with the instructor's modules before submitting.
+1. Install the Microsoft C/C++ extension and a C++17-compatible compiler.
 
-## Code provenance and AI assistance
+2. Open the project folder in VS Code.
+
+3. Open tests.cpp to run the automated tests.
+
+4. Click Run C/C++ File in the upper-right corner.
+
+5. Select the installed compiler if prompted.
+
+6. View the output and interact with the program in the integrated terminal.
+
+7. Ensure the compiler configuration uses -std=c++17.
+
+_Note: Run main.cpp and tests.cpp separately because both contain a main() function._
+
+The tests cover shot removal, FIFO/wraparound, hash collisions, gameplay boundaries and wave progression, additional learning structures, and search/sort correctness. The program stops at the first failed assertion.
+
+### Test results
+
+<!-- Add your own automated test results, gameplay observations and screenshots here. -->
+
+## Limitations
+
+Turn-based terminal display, vertical enemy paths, session-only scores and a FIFO quiz. Learning effectiveness has not been measured with students.
+
+## AI Disclosure
