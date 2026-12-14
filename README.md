@@ -169,7 +169,7 @@ Screenshot:
 
 <img width="367" height="114" alt="Screenshot 2026-12-13 at 23 54 51" src="https://github.com/user-attachments/assets/cdf1f962-e033-4c40-b0a6-4030dce80b39" />
 
-### Test Game play
+### Test Gameplay
 
 Screenshot:
 
@@ -180,6 +180,9 @@ The full game play log is at [test_results.txt](test_results.txt)
 
 ## Limitations
 
-Turn-based terminal display, vertical enemy paths, session-only scores and a FIFO quiz. 
+Turn-based terminal display, vertical enemy paths, session-only scores and a FIFO queue. 
+
+The enemy follow the same pattern, so if the player play multiple times might be able to guess the pattern and the direction that the spaceship is coming from.
 
 ## AI Disclosure
+I used ChatGPT to help me create the base code, and used the implementation from the course. It also helped me implement all the game's data structures.
