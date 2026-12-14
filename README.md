@@ -177,12 +177,13 @@ Screenshot:
 
 The full game play log is at [test_results.txt](test_results.txt)
 
-
 ## Limitations
 
-Turn-based terminal display, vertical enemy paths, session-only scores and a FIFO queue. 
-
-The enemy follow the same pattern, so if the player play multiple times might be able to guess the pattern and the direction that the spaceship is coming from.
+- The game uses a turn-based terminal interface.
+- Enemies follow fixed vertical movement patterns, making their movements predictable after multiple playthroughs.
+- Scores are not saved between sessions.
+- The educational quiz is limited to FIFO concepts.
+- Learning effectiveness has not been evaluated with students.
 
 ## AI Disclosure
 I used ChatGPT to help me create the base code, and used the implementation from the course. It also helped me implement all the game's data structures.
