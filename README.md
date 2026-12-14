@@ -99,17 +99,19 @@ Select `1` for learning mode, `2` for normal mode, or `0` to exit. Enter one com
 | Set | Unique achievements | Add / contains O(n) worst case | O(n) |
 | Bag | Duplicate shields | Add amortized O(1); remove O(n) | O(n) |
 
-Here, n is the number of items,
+Notation:
 
-h is BST height, 
+n: Number of elements
 
-V is vertices, 
+h: Height of the BST
 
-E is edges, 
+V: Number of vertices
 
-and R × C is board size (9 × 9). 
+E: Number of edges
 
-The hash table and set have five buckets: lookup is O(1) with short chains, but O(n) in the worst case and not guaranteed constant as n grows. Costs describe individual operations, assuming constant-size items, not an entire game turn or dashboard refresh.
+R × C: Board dimensions (9 × 9)
+
+Complexities describe individual operations rather than an entire game turn. The hash table and set use five buckets with separate chaining, resulting in O(n) worst-case lookup. 
 
 | Algorithm | Time (worst case) | Auxiliary space |
 |---|---|---|
@@ -141,23 +143,11 @@ g++ -std=c++17 tests.cpp -o space-invader-tests.exe
 .\space-invader-tests.exe
 ```
 
-**VS Code (macOS / Windows / Linux)**
+**VS Code (macOS / Windows / Linux):**
 
-1. Install the Microsoft C/C++ extension and a C++17-compatible compiler.
+Open tests.cpp and select Run C/C++ File in the upper-right corner. The test results will appear in the integrated terminal.
 
-2. Open the project folder in VS Code.
-
-3. Open tests.cpp to run the automated tests.
-
-4. Click Run C/C++ File in the upper-right corner.
-
-5. Select the installed compiler if prompted.
-
-6. View the output and interact with the program in the integrated terminal.
-
-7. Ensure the compiler configuration uses -std=c++17.
-
-_Note: Run main.cpp and tests.cpp separately because both contain a main() function._
+Ensure the compiler uses C++17. Compile main.cpp and tests.cpp separately because both contain a main() function.
 
 The tests cover shot removal, FIFO/wraparound, hash collisions, gameplay boundaries and wave progression, additional learning structures, and search/sort correctness. The program stops at the first failed assertion.
 
