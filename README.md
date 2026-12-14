@@ -9,10 +9,13 @@
 Students may understand data structure definitions but struggle to see how they work in real applications. This terminal-based Space Invaders game helps students learn by displaying actual data structures and their operations during gameplay.
 
 ## Features
-- Play five waves of Space Invaders in normal or learning mode.
+- Play Space Invaders in normal or learning mode.
+- Complete five waves to win the game.
 - View live data structures, operation history and time complexity explanations.
-- Explore searching, sorting, graph traversal and a FIFO quiz.
-- Track scores, achievements, enemy priorities and shields.
+- Explore searching, sorting, BFS and DFS graph traversal.
+- Take an interactive FIFO quiz (k) to predict which enemy will spawn next, receive immediate feedback and track answer accuracy.
+- Review previous actions using the stack and navigate operation history.
+- Track scores, achievements, enemy priorities and shield inventory.
 
 ## Build and run
 
