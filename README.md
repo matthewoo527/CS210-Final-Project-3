@@ -169,6 +169,14 @@ Screenshot:
 
 <img width="367" height="114" alt="Screenshot 2026-12-13 at 23 54 51" src="https://github.com/user-attachments/assets/cdf1f962-e033-4c40-b0a6-4030dce80b39" />
 
+### Test Game play
+
+Screenshot:
+
+<img width="444" height="674" alt="Screenshot 2026-12-14 at 00 09 47" src="https://github.com/user-attachments/assets/06ede026-62db-4c5f-bf47-1ef3a6cd91d9" />
+
+The full game play log is at [test_result.txt](test_result.txt)
+
 
 ## Limitations
 
